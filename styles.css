@@ -1,0 +1,637 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Great+Vibes&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+
+/*
+Ay amor jsjsjs, eres tan curiosa como siempre :3, pues si quieres saber,
+Este es mi código CSS para el calendario de adviento que hice para ti :3
+Amo tu curiosidad y si, es algo grande este codigo pero gracias a ti
+me inspire al hacerte estas cosas :3. Claro, no todo lo hise yo debido que
+ciertos temas son complejos, pero trate de personalizarlo lo mas que pude :3
+Espero que te guste mucho mi regalo, y que lo disfrutes tanto como yo disfrute
+hacerlo para ti :3. Te amo con todo mi corazon, feliz febrero mi amor. 
+*/
+
+:root {
+        --calendar-main: #ff9aa2;
+        --calendar-dark: #ff6f91;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 60px;
+        font-weight: 40;
+        color: #ca4765;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+}
+.subtitle {
+        font-family: 'Great Vibes', cursive;
+        font-size: 30px;
+        font-weight: 700;
+        color: #822d55;
+
+        margin-top: -25px;
+        margin-bottom: 25px;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #b96682af;
+}
+/* MODAL */
+.modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        z-index: 1000;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.8s ease;
+
+        isolation: isolate;
+}
+
+.modal.show {
+        opacity: 1;
+        pointer-events: auto;
+}
+
+.modal-content {
+        position: relative;
+
+        background:
+                repeating-linear-gradient(
+                        to bottom,
+                        rgba(0,0,0,0) 0px,
+                        rgba(0,0,0,0) 22px,
+                        rgba(130,130,130,0.25) 23px
+                ),
+                linear-gradient(
+                        to bottom,
+                        #f7f0df,
+                        #f7f0df
+                );
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;   /* 👈 centra horizontal */
+        justify-content: center; /* 👈 centra vertical */
+
+        text-align: center;
+
+        border-radius: 18px;
+        max-width: 650px;
+        width: 90%; /* 👈 importante para móvil */
+        padding: 40px 30px;
+
+        transition:
+                transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+                opacity 0.8s ease;
+
+        opacity: 1;
+
+        letter-spacing: 0.3px;
+        font-family: 'Dancing Script', cursive;
+}
+
+.modal-content {
+        transform: scale(0.85);
+        opacity: 0;
+}
+
+.modal.show .modal-content {
+        transform: scale(1);
+        opacity: 1;
+}
+
+.modal-content.hidden {
+    opacity: 0;
+}
+
+.modal-content::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 36px;
+
+        width: 2px;
+        background: rgba(255, 120, 140, 0.26);
+}
+.modal img,
+.modal video {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+#modal-text {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.16;
+        color: #5a1f38;
+}
+
+
+/* VIDEO DE FONDO */
+#bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* CAPA SUAVE PARA QUE SE LEA BIEN */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.459);
+    z-index: -1;
+}
+
+
+/* CALENDARIO */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+@keyframes pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #822d55;
+    z-index: 1001;
+    pointer-events: auto;
+}
+
+.close {
+        transition: transform 0.6s ease;
+}
+
+.close:hover {
+        transform: rotate(90deg);
+}
+
+.close:not(:hover) {
+        transform: rotate(0deg);
+}
+
+
+.calendar-wrapper {
+    max-width: 670px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.199);
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 18px 35px rgba(130, 45, 78, 0.25);
+}
+
+.calendar-text {
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: normal;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #5a1f38c7;
+        margin-top: -15px;
+        letter-spacing: 0.4px;
+}
+
+/* .day */
+
+.day {
+    background: white;
+    border-radius: 18px;
+    padding: 30px 0;
+    font-size: 26px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.day {
+    position: relative;
+    overflow: hidden;
+}
+
+.day::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 0px;
+
+    width: 100%;
+    height: 14px;
+
+    background: repeating-linear-gradient(
+        to right,
+        rgba(200,200,200,0.9) 0px,
+        rgba(200,200,200,0.9) 6px,
+        transparent 6px,
+        transparent 18px
+    );
+
+    border-radius: 6px;
+    opacity: 0.9;
+}
+
+.day > * {
+    margin-top: 12px;
+}
+
+.day::before {
+    content: "FEB";
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+    width: 100%;
+    height: 28px;
+
+    background: linear-gradient(
+        135deg,
+        var(--calendar-main),
+        var(--calendar-dark)
+    );
+    box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.4), 
+        inset 0 -2px 0 rgba(0,0,0,0.15);
+    
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day:hover { 
+    transform: scale(1.08); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25); 
+}
+
+/* ✨ DESTELLO ENCANTADO */
+.day.active { 
+    animation: glow 1.8s infinite ease-in-out; 
+    will-change: box-shadow, transform;
+    box-shadow: 0 0 12px rgba(255, 140, 184, 0.8); 
+    transform: scale(1.08); 
+}
+
+.day.special {
+    box-shadow:
+        0 0 12px rgba(255,111,145,0.6),
+        0 0 25px rgba(255,111,145,0.35);
+}
+
+.day.active.special::after {
+    animation-play-state: paused;
+}
+
+.day.active.special::before {
+    animation-play-state: paused;
+}
+
+.day {
+        width: 140px;
+        height: 100px;
+        padding: 0; /* MUY IMPORTANTE */
+}
+
+/* 🎵 CONTROLADOR DE MUSICA */
+.music-controller {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 14px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.199);
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 8px 20px rgba(130, 45, 95, 0.25);
+    z-index: 20;
+}  
+
+.music-controller button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #822d55;
+    transition: transform 0.2s;
+}
+
+.music-controller button:hover {
+    transform: scale(1.2);
+}
+
+.music-controller input[type="range"] {
+    width: 80px;
+    accent-color: #ff8cb8;
+    cursor: pointer;
+}
+
+.icon {
+        width: 26px;
+        height: 26px;
+        stroke: #a54f77;
+        stroke-width: 2;
+        fill: none;
+
+        transition: transform 0.25s ease, stroke 0.25s ease;
+}
+
+.icon:hover {
+        transform: scale(1.2);
+        stroke: #f8aec7;
+}
+
+.heart-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-top: 8px; /* 👈 AJUSTA SOLO AQUÍ */
+}
+
+.heart {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        background: #d4678c;
+        transform: rotate(-45deg);
+        border-radius: 8px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+}
+
+.heart::before,
+.heart::after {
+        content: "";
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        background: #d4678c;
+        border-radius: 50%;
+}
+
+.heart::before {
+        top: -22px;
+        left: 0;
+}
+
+.heart::after {
+        left: 22px;
+        top: 0;
+}
+
+/* DÍAS ESPECIALES */
+
+.special {
+        background: linear-gradient(
+                135deg,
+                #ff8cb2,
+                #eee5ee
+        );
+        color: #6d1d3e;
+}
+
+.special::before,
+.special::after {
+        background: linear-gradient(
+                120deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.35) 50%,
+                rgba(255,255,255,0) 100%
+        );
+}
+
+@keyframes glow {
+        0% {
+                box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+        }
+        50% {
+                box-shadow: 0 0 20px rgba(247, 2, 116, 0.712);
+        }
+        100% {
+                box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+        }
+}
+
+.heart-number {
+        position: absolute;
+        transform: rotate(45deg) translateY(-5px); /* 👈 SUBE EL NÚMERO */
+        color: white;
+        font-weight: bold;
+        font-size: 22px;
+        z-index: 2;
+}
+
+/* ✨ EFECTO ENCANTADO (SHINE) */
+.special {
+        position: relative;
+        overflow: hidden;
+}
+.special::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -150%;
+
+        width: 60%;
+        height: 200%;
+
+        background: linear-gradient(
+                120deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.35) 50%,
+                rgba(255,255,255,0) 100%
+        );
+
+        transform: rotate(25deg);
+        animation: shine 3.5s infinite ease-in-out;
+        pointer-events: none;
+}
+
+
+.special::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -150%;
+
+        width: 60%;
+        height: 200%;
+
+        background: linear-gradient(
+                120deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.35) 50%,
+                rgba(255,255,255,0) 100%
+        );
+
+        transform: rotate(25deg);
+        animation: shine 3.5s infinite ease-in-out;
+}
+
+@keyframes shine {
+        0% {
+                left: -150%;
+        }
+        50% {
+                left: 120%;
+        }
+        100% {
+                left: 120%;
+        }
+}
+
+/* 📸 ÁLBUM SUPERPUESTO */
+
+#photo-album {
+        margin-top: 25px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+}
+
+
+.photo-album {
+        position: relative;
+        width: 260px;
+        height: 220px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+}
+
+.photo-album img {
+        position: relative;
+        width: 180px;
+        height: 220px;
+        object-fit: cover;
+
+        background: white;
+        padding: 8px;
+
+        border-radius: 6px;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+
+        transition: transform 0.4s ease;
+}
+
+/* posiciones tipo collage */
+.photo-album img:nth-child(1) {
+        top: 20px;
+        left: 20px;
+        transform: rotate(-6deg);
+}
+
+.photo-album img:nth-child(2) {
+        top: 0;
+        left: 10px;
+        transform: rotate(4deg);
+}
+
+.photo-album img:nth-child(3) {
+        top: 40px;
+        left: 5px;
+        transform: rotate(-2deg);
+}
+/* 📸 ÁLBUM HORIZONTAL (DÍA 6) */
+.photo-album.horizontal {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        width: 100%;
+}
+
+/* Resetear estilos de superposición */
+.photo-album.horizontal img {
+        position: static;
+        transform: none;
+
+        width: 140px;
+        height: auto;
+}
+
+.day.locked {
+        opacity: 0.45;
+        filter: grayscale(100%);
+        cursor: not-allowed;
+        pointer-events: auto;
+}
+
+.day.locked:hover {
+        transform: none;
+        box-shadow: none;
+}
+
+.day.locked::before {
+        content: "🔒";
+        font-size: 20px;
+        position: absolute;
+        bottom: 8px;
+        right: 10px;
+}
+
+.day.today {
+		outline: 3px dashed #ff8cb8;
+		outline-offset: 4px;
+		animation: pulseToday 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseToday {
+		0% { transform: scale(1); }
+		50% { transform: scale(1.06); }
+		100% { transform: scale(1); }
+}
+
